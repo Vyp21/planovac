@@ -1,4 +1,25 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="cs" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termínovač – Plánování společných termínů</title>
+    <!-- Načtení Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Načtení knihovny LZ-String pro kompresi dat v URL -->
+    <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
                     colors: {
                         brand: {
                             50: '#eef2ff',
@@ -153,7 +174,7 @@
                     </div>
 
                     <!-- Rychlé tlačítko sdílení na mobilu -->
-                    <button onclick="copyShareLink()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl btn-accent-gradient active:scale-[0.98] text-white text-xs font-semibold transition">
+                    <button type="button" onclick="copyShareLink()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl btn-accent-gradient active:scale-[0.98] text-white text-xs font-semibold transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
                         </svg>
@@ -176,7 +197,7 @@
                     </div>
 
                     <!-- Akce nad událostí -->
-                    <button onclick="openEventModal('create')" title="Vytvořit novou událost"
+                    <button type="button" onclick="openEventModal('create')" title="Vytvořit novou událost"
                         class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#121620] hover:bg-[#181d2a] border border-white/[0.1] text-slate-200 text-sm font-medium transition">
                         <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
@@ -184,7 +205,7 @@
                         <span>Nová událost</span>
                     </button>
 
-                    <button onclick="openEventModal('rename')" title="Přejmenovat aktuální událost"
+                    <button type="button" onclick="openEventModal('rename')" title="Přejmenovat aktuální událost"
                         class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#121620] hover:bg-[#181d2a] border border-white/[0.1] text-slate-300 text-sm font-medium transition">
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
@@ -192,7 +213,7 @@
                         <span class="hidden sm:inline">Přejmenovat</span>
                     </button>
 
-                    <button onclick="confirmDeleteCurrentEvent()" title="Smazat aktuální událost"
+                    <button type="button" onclick="confirmDeleteCurrentEvent()" title="Smazat aktuální událost"
                         class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#121620] hover:bg-rose-500/15 border border-white/[0.1] hover:border-rose-500/30 text-slate-400 hover:text-rose-300 text-sm font-medium transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -201,7 +222,7 @@
                     </button>
 
                     <!-- Hlavní CTA tlačítko pro sdílení na desktopu -->
-                    <button onclick="copyShareLink()"
+                    <button type="button" onclick="copyShareLink()"
                         class="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-accent-gradient active:scale-[0.98] text-white text-sm font-semibold transition ml-1">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
@@ -261,13 +282,13 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="downloadICS()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 text-sm font-bold shadow-md shadow-emerald-500/20 transition">
+                    <button type="button" onclick="downloadICS()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 text-sm font-bold shadow-md shadow-emerald-500/20 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                         </svg>
                         Stáhnout do kalendáře (.ics)
                     </button>
-                    <button onclick="unlockVoting()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#121620] hover:bg-[#181d2a] border border-white/[0.12] text-slate-200 text-sm font-medium transition">
+                    <button type="button" onclick="unlockVoting()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#121620] hover:bg-[#181d2a] border border-white/[0.12] text-slate-200 text-sm font-medium transition">
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
                         </svg>
@@ -428,7 +449,7 @@
                     <div>
                         <label for="durationInput" class="block text-sm font-semibold text-slate-300 mb-1">Délka trvání *</label>
                         <select id="durationInput"
-                            class="w-full rounded-xl border border-white/[0.12] bg-[#0b0d12] px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            class="w-full rounded-xl border border-white/[0.12] bg-[#0b0d12] px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             <option value="30">30 minut</option>
                             <option value="45">45 minut</option>
                             <option value="60">1 hodina</option>
@@ -531,7 +552,9 @@
          * TERMÍNOVAČ – Klientská aplikace pro plánování termínů (GitHub Pages Ready)
          * ============================================================================
          */
-// ... existing code ...
+
+        const STORAGE_KEY = 'terminovac_events_v1';
+        const ACTIVE_EVENT_KEY = 'terminovac_active_id_v1';
         const CZECH_DAYS = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'];
 
         // Konfigurace vizuálních stavů hlasování pro tmavý tech-podcast motiv
@@ -569,7 +592,853 @@
         };
 
         // Globální stav aplikace
-// ... existing code ...
+        let state = {
+            events: {},      // mapa { [id]: EventObject }
+            activeEventId: null
+        };
+
+        // Stav kontextového menu pro buňku
+        let contextTarget = {
+            participantId: null,
+            dateId: null
+        };
+
+        // Callback pro potvrzovací modální okno
+        let pendingConfirmAction = null;
+
+        /**
+         * ============================================================================
+         * 1. INICIALIZACE A PRÁCE S URL (LZ-String komprese se zkrácenými klíči)
+         * ============================================================================
+         */
+
+        function initApp() {
+            loadEventsFromLocalStorage();
+
+            // Kontrola, zda URL obsahuje sdílená data v #data=...
+            const loadedFromHash = importEventFromUrlHash();
+
+            // Pokud nemáme žádnou událost ani v LocalStorage ani v URL, vytvoříme ukázkovou událost
+            if (Object.keys(state.events).length === 0) {
+                const sample = createSampleEvent();
+                state.events[sample.id] = sample;
+                state.activeEventId = sample.id;
+                saveEventsToLocalStorage();
+            } else if (!state.activeEventId || !state.events[state.activeEventId]) {
+                state.activeEventId = Object.keys(state.events)[0];
+            }
+
+            // Synchronizace URL hash s aktuálně zobrazenou událostí
+            updateUrlHashFromCurrentEvent();
+            renderAll();
+
+            if (loadedFromHash) {
+                showToast('Událost byla úspěšně načtena ze sdíleného odkazu.', 'success');
+            }
+
+            // Reakce na změnu hash v URL (např. když uživatel vloží nový odkaz do adresního řádku)
+            window.addEventListener('hashchange', () => {
+                if (importEventFromUrlHash()) {
+                    renderAll();
+                    showToast('Načtena aktualizovaná událost z odkazu.', 'info');
+                }
+            });
+
+            // Zavření kontextového menu při kliknutí mimo nebo při scrollu
+            document.addEventListener('click', (e) => {
+                const menu = document.getElementById('voteContextMenu');
+                if (!menu.classList.contains('hidden') && !menu.contains(e.target)) {
+                    menu.classList.add('hidden');
+                }
+            });
+
+            // Náhled dne v týdnu při výběru data v modálním okně
+            document.getElementById('dateInput').addEventListener('input', (e) => {
+                const preview = document.getElementById('dateWeekdayPreview');
+                if (e.target.value) {
+                    preview.textContent = `Den v týdnu: ${getCzechWeekday(e.target.value)}`;
+                } else {
+                    preview.textContent = '';
+                }
+            });
+        }
+
+        function generateId(prefix = '') {
+            return prefix + Math.random().toString(36).substring(2, 7) + Date.now().toString(36).slice(-3);
+        }
+
+        function createSampleEvent() {
+            const d1 = getFutureDateISO(7);
+            const d2 = getFutureDateISO(9);
+            const d3 = getFutureDateISO(12);
+
+            const id = generateId('ev_');
+            const p1 = 'p1', p2 = 'p2', p3 = 'p3';
+            const t1 = 't1', t2 = 't2', t3 = 't3';
+
+            return {
+                id: id,
+                name: 'Natáčení nové epizody podcastu',
+                finalDateId: null,
+                dates: [
+                    { id: t1, date: d1, time: '14:00', duration: 120, proposer: 'Petr' },
+                    { id: t2, date: d2, time: '16:30', duration: 90, proposer: 'Jana' },
+                    { id: t3, date: d3, time: '10:00', duration: 180, proposer: 'Martin' }
+                ],
+                participants: [
+                    { id: p1, name: 'Petr' },
+                    { id: p2, name: 'Jana' },
+                    { id: p3, name: 'Martin' }
+                ],
+                votes: {
+                    [`${p1}_${t1}`]: 4,
+                    [`${p1}_${t2}`]: 3,
+                    [`${p1}_${t3}`]: 1,
+                    [`${p2}_${t1}`]: 3,
+                    [`${p2}_${t2}`]: 4,
+                    [`${p2}_${t3}`]: 3,
+                    [`${p3}_${t1}`]: 4,
+                    [`${p3}_${t2}`]: 2,
+                    [`${p3}_${t3}`]: 3
+                }
+            };
+        }
+
+        function getFutureDateISO(daysAhead) {
+            const dt = new Date();
+            dt.setDate(dt.getDate() + daysAhead);
+            const yyyy = dt.getFullYear();
+            const mm = String(dt.getMonth() + 1).padStart(2, '0');
+            const dd = String(dt.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        /**
+         * Serializuje událost do ultra-kompaktního objektu se zkrácenými klíči
+         * a komprimuje pomocí LZ-String pro URL (#data=...).
+         */
+        function encodeEventToCompactHash(eventObj) {
+            // Mapování ID na krátké indexy 0, 1, 2... pro minimální délku URL
+            const pIndexMap = {};
+            const dIndexMap = {};
+
+            eventObj.participants.forEach((p, idx) => { pIndexMap[p.id] = idx; });
+            eventObj.dates.forEach((d, idx) => { dIndexMap[d.id] = idx; });
+
+            const compactVotes = [];
+            Object.entries(eventObj.votes).forEach(([key, val]) => {
+                if (!val || val === 0) return;
+                const [pId, dId] = key.split('_');
+                if (pIndexMap[pId] !== undefined && dIndexMap[dId] !== undefined) {
+                    compactVotes.push([pIndexMap[pId], dIndexMap[dId], val]);
+                }
+            });
+
+            const finalIdx = eventObj.finalDateId && dIndexMap[eventObj.finalDateId] !== undefined
+                ? dIndexMap[eventObj.finalDateId]
+                : -1;
+
+            const minified = {
+                i: eventObj.id,
+                n: eventObj.name,
+                f: finalIdx,
+                d: eventObj.dates.map(d => [d.id, d.date, d.time, d.duration, d.proposer]),
+                u: eventObj.participants.map(p => [p.id, p.name]),
+                v: compactVotes
+            };
+
+            const jsonStr = JSON.stringify(minified);
+            return LZString.compressToEncodedURIComponent(jsonStr);
+        }
+
+        /**
+         * Dekóduje data z URL hash (#data=...) zpět do plného objektu události.
+         */
+        function decodeEventFromCompactHash(compressedStr) {
+            try {
+                const jsonStr = LZString.decompressFromEncodedURIComponent(compressedStr);
+                if (!jsonStr) return null;
+                const min = JSON.parse(jsonStr);
+
+                if (!min || !min.i || !min.n || !Array.isArray(min.d) || !Array.isArray(min.u)) {
+                    return null;
+                }
+
+                const dates = min.d.map(arr => ({
+                    id: String(arr[0]),
+                    date: String(arr[1]),
+                    time: String(arr[2]),
+                    duration: Number(arr[3]) || 60,
+                    proposer: String(arr[4] || '')
+                }));
+
+                const participants = min.u.map(arr => ({
+                    id: String(arr[0]),
+                    name: String(arr[1])
+                }));
+
+                const votes = {};
+                if (Array.isArray(min.v)) {
+                    min.v.forEach(triple => {
+                        const pObj = participants[triple[0]];
+                        const dObj = dates[triple[1]];
+                        const val = Number(triple[2]);
+                        if (pObj && dObj && val >= 1 && val <= 4) {
+                            votes[`${pObj.id}_${dObj.id}`] = val;
+                        }
+                    });
+                }
+
+                const finalDateId = (typeof min.f === 'number' && min.f >= 0 && dates[min.f])
+                    ? dates[min.f].id
+                    : null;
+
+                return {
+                    id: String(min.i),
+                    name: String(min.n),
+                    finalDateId: finalDateId,
+                    dates: dates,
+                    participants: participants,
+                    votes: votes
+                };
+            } catch (err) {
+                console.error('Chyba při dekompresi dat z URL:', err);
+                return null;
+            }
+        }
+
+        function importEventFromUrlHash() {
+            const hash = window.location.hash;
+            if (!hash || !hash.includes('data=')) return false;
+
+            const match = hash.match(/data=([^&]+)/);
+            if (!match || !match[1]) return false;
+
+            const decodedEvent = decodeEventFromCompactHash(match[1]);
+            if (!decodedEvent) {
+                showToast('Odkaz obsahuje neplatná nebo poškozená data.', 'error');
+                return false;
+            }
+
+            // Uložení / aktualizace události v LocalStorage podle jejího unikátního ID
+            state.events[decodedEvent.id] = decodedEvent;
+            state.activeEventId = decodedEvent.id;
+            saveEventsToLocalStorage();
+            return true;
+        }
+
+        function updateUrlHashFromCurrentEvent() {
+            const current = getCurrentEvent();
+            if (!current) return;
+            try {
+                const compressed = encodeEventToCompactHash(current);
+                const newUrl = `${window.location.pathname}${window.location.search}#data=${compressed}`;
+                window.history.replaceState(null, '', newUrl);
+            } catch (err) {
+                console.error('Chyba při aktualizaci URL hash:', err);
+            }
+        }
+
+        function loadEventsFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const activeId = localStorage.getItem(ACTIVE_EVENT_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        state.events = parsed;
+                    }
+                }
+                if (activeId) {
+                    state.activeEventId = activeId;
+                }
+            } catch (err) {
+                console.error('Chyba při čtení z LocalStorage:', err);
+            }
+        }
+
+        function saveEventsToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.events));
+                if (state.activeEventId) {
+                    localStorage.setItem(ACTIVE_EVENT_KEY, state.activeEventId);
+                }
+            } catch (err) {
+                console.error('Chyba při ukládání do LocalStorage:', err);
+                showToast('Nepodařilo se uložit data do prohlížeče.', 'error');
+            }
+        }
+
+        function persistAndSync() {
+            saveEventsToLocalStorage();
+            updateUrlHashFromCurrentEvent();
+            renderAll();
+        }
+
+        function getCurrentEvent() {
+            return state.events[state.activeEventId] || null;
+        }
+
+        /**
+         * ============================================================================
+         * 2. SPRÁVA UDÁLOSTÍ (Přepínání, Vytvoření, Přejmenování, Smazání, Sdílení)
+         * ============================================================================
+         */
+
+        function switchEvent(eventId) {
+            if (!state.events[eventId]) return;
+            state.activeEventId = eventId;
+            persistAndSync();
+        }
+
+        function openEventModal(mode) {
+            const modal = document.getElementById('eventModal');
+            const titleEl = document.getElementById('eventModalTitle');
+            const submitBtn = document.getElementById('eventModalSubmitBtn');
+            const modeInput = document.getElementById('eventModalMode');
+            const nameInput = document.getElementById('eventNameInput');
+
+            modeInput.value = mode;
+            if (mode === 'create') {
+                titleEl.textContent = 'Vytvořit novou událost';
+                submitBtn.textContent = 'Vytvořit událost';
+                nameInput.value = '';
+            } else {
+                const current = getCurrentEvent();
+                titleEl.textContent = 'Přejmenovat událost';
+                submitBtn.textContent = 'Uložit název';
+                nameInput.value = current ? current.name : '';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => nameInput.focus(), 50);
+        }
+
+        function handleEventFormSubmit(e) {
+            e.preventDefault();
+            const mode = document.getElementById('eventModalMode').value;
+            const name = document.getElementById('eventNameInput').value.trim();
+            if (!name) return;
+
+            if (mode === 'create') {
+                const newEvent = {
+                    id: generateId('ev_'),
+                    name: name,
+                    finalDateId: null,
+                    dates: [],
+                    participants: [],
+                    votes: {}
+                };
+                state.events[newEvent.id] = newEvent;
+                state.activeEventId = newEvent.id;
+                closeModal('eventModal');
+                persistAndSync();
+                showToast(`Událost „${name}“ byla vytvořena.`, 'success');
+            } else {
+                const current = getCurrentEvent();
+                if (current) {
+                    current.name = name;
+                    closeModal('eventModal');
+                    persistAndSync();
+                    showToast('Název události byl upraven.', 'success');
+                }
+            }
+        }
+
+        function confirmDeleteCurrentEvent() {
+            const current = getCurrentEvent();
+            if (!current) return;
+
+            openConfirmDialog(
+                'Smazat celou událost?',
+                `Opravdu chcete trvale odstranit událost „${current.name}“ včetně všech termínů a hlasů?`,
+                () => {
+                    delete state.events[current.id];
+                    const remainingIds = Object.keys(state.events);
+                    if (remainingIds.length === 0) {
+                        const fallback = {
+                            id: generateId('ev_'),
+                            name: 'Nová plánovaná událost',
+                            finalDateId: null,
+                            dates: [],
+                            participants: [],
+                            votes: {}
+                        };
+                        state.events[fallback.id] = fallback;
+                        state.activeEventId = fallback.id;
+                    } else {
+                        state.activeEventId = remainingIds[0];
+                    }
+                    persistAndSync();
+                    showToast('Událost byla smazána.', 'info');
+                }
+            );
+        }
+
+        function copyShareLink() {
+            updateUrlHashFromCurrentEvent();
+            const shareUrl = window.location.href;
+
+            // Použití spolehlivého kopírování do schránky i uvnitř iframe
+            const textArea = document.createElement('textarea');
+            textArea.value = shareUrl;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            textArea.style.top = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('Odkaz ke sdílení byl zkopírován do schránky!', 'success');
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(shareUrl).then(() => {
+                        showToast('Odkaz ke sdílení byl zkopírován do schránky!', 'success');
+                    });
+                } else {
+                    showToast('Nepodařilo se automaticky zkopírovat odkaz.', 'error');
+                }
+            } catch (err) {
+                console.error('Chyba při kopírování:', err);
+                showToast('Chyba při kopírování odkazu.', 'error');
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 3. SPRÁVA ÚČASTNÍKŮ, TERMÍNŮ A HLASOVÁNÍ
+         * ============================================================================
+         */
+
+        function handleAddParticipant(e) {
+            e.preventDefault();
+            const current = getCurrentEvent();
+            if (!current) return;
+
+            if (current.finalDateId) {
+                showToast('Hlasování je uzamčeno. Pro přidání účastníka nejprve hlasování odemkněte.', 'warning');
+                return;
+            }
+
+            const input = document.getElementById('newParticipantInput');
+            const name = input.value.trim();
+            if (!name) return;
+
+            current.participants.push({
+                id: generateId('p_'),
+                name: name
+            });
+
+            input.value = '';
+            persistAndSync();
+            showToast(`Účastník ${name} byl přidán.`, 'success');
+        }
+
+        function confirmDeleteParticipant(participantId) {
+            const current = getCurrentEvent();
+            if (!current) return;
+            if (current.finalDateId) {
+                showToast('Hlasování je uzamčeno.', 'warning');
+                return;
+            }
+
+            const participant = current.participants.find(p => p.id === participantId);
+            if (!participant) return;
+
+            openConfirmDialog(
+                'Smazat účastníka?',
+                `Opravdu chcete odstranit účastníka „${participant.name}“ a všechny jeho hlasy?`,
+                () => {
+                    current.participants = current.participants.filter(p => p.id !== participantId);
+                    // Odstranění souvisejících hlasů
+                    Object.keys(current.votes).forEach(key => {
+                        if (key.startsWith(`${participantId}_`)) {
+                            delete current.votes[key];
+                        }
+                    });
+                    persistAndSync();
+                    showToast(`Účastník ${participant.name} byl odstraněn.`, 'info');
+                }
+            );
+        }
+
+        function openDateModal() {
+            const current = getCurrentEvent();
+            if (!current) return;
+            if (current.finalDateId) {
+                showToast('Hlasování je uzamčeno. Pro přidání termínu jej nejprve odemkněte.', 'warning');
+                return;
+            }
+
+            const modal = document.getElementById('dateModal');
+            const dateInput = document.getElementById('dateInput');
+            const preview = document.getElementById('dateWeekdayPreview');
+
+            // Předvyplnění zítřejšího data, pokud je pole prázdné
+            if (!dateInput.value) {
+                dateInput.value = getFutureDateISO(1);
+            }
+            preview.textContent = dateInput.value ? `Den v týdnu: ${getCzechWeekday(dateInput.value)}` : '';
+
+            modal.classList.remove('hidden');
+            setTimeout(() => dateInput.focus(), 50);
+        }
+
+        function handleAddDate(e) {
+            e.preventDefault();
+            const current = getCurrentEvent();
+            if (!current) return;
+
+            const dateVal = document.getElementById('dateInput').value;
+            const timeVal = document.getElementById('timeInput').value;
+            const durationVal = parseInt(document.getElementById('durationInput').value, 10) || 60;
+            const proposerVal = document.getElementById('proposerInput').value.trim();
+
+            if (!dateVal || !timeVal || !proposerVal) return;
+
+            const newDate = {
+                id: generateId('t_'),
+                date: dateVal,
+                time: timeVal,
+                duration: durationVal,
+                proposer: proposerVal
+            };
+
+            current.dates.push(newDate);
+            // Seřazení termínů chronologicky podle data a času
+            current.dates.sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`));
+
+            closeModal('dateModal');
+            persistAndSync();
+            showToast('Nový termín byl přidán do tabulky.', 'success');
+        }
+
+        function confirmDeleteDate(dateId) {
+            const current = getCurrentEvent();
+            if (!current) return;
+            if (current.finalDateId) {
+                showToast('Hlasování je uzamčeno.', 'warning');
+                return;
+            }
+
+            const dateObj = current.dates.find(d => d.id === dateId);
+            if (!dateObj) return;
+
+            openConfirmDialog(
+                'Odstranit termín?',
+                `Opravdu chcete smazat navržený termín ${formatCzechDate(dateObj.date)} (${dateObj.time})?`,
+                () => {
+                    current.dates = current.dates.filter(d => d.id !== dateId);
+                    Object.keys(current.votes).forEach(key => {
+                        if (key.endsWith(`_${dateId}`)) {
+                            delete current.votes[key];
+                        }
+                    });
+                    persistAndSync();
+                    showToast('Termín byl odstraněn.', 'info');
+                }
+            );
+        }
+
+        /**
+         * Cyklování hlasu při kliknutí na buňku:
+         * 0 (Nevyplněno) -> 3 (Mohu) -> 4 (Mohu a preferuji) -> 2 (Nepreferuji) -> 1 (Nemůžu) -> 0
+         */
+        function cycleVote(participantId, dateId) {
+            const current = getCurrentEvent();
+            if (!current) return;
+
+            if (current.finalDateId) {
+                showToast('Hlasování je uzamčeno, protože již byl vybrán finální termín.', 'warning');
+                return;
+            }
+
+            const key = `${participantId}_${dateId}`;
+            const currentVal = current.votes[key] || 0;
+            const cycleOrder = [0, 3, 4, 2, 1];
+            const nextIndex = (cycleOrder.indexOf(currentVal) + 1) % cycleOrder.length;
+            const nextVal = cycleOrder[nextIndex];
+
+            if (nextVal === 0) {
+                delete current.votes[key];
+            } else {
+                current.votes[key] = nextVal;
+            }
+
+            persistAndSync();
+        }
+
+        function openVoteContextMenu(e, participantId, dateId) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const current = getCurrentEvent();
+            if (!current || current.finalDateId) {
+                showToast('Hlasování je uzamčeno.', 'warning');
+                return;
+            }
+
+            contextTarget = { participantId, dateId };
+            const menu = document.getElementById('voteContextMenu');
+            menu.classList.remove('hidden');
+
+            // Výpočet pozice tak, aby menu nevyteklo mimo obrazovku
+            const menuWidth = 224;
+            const menuHeight = 235;
+            let x = e.clientX;
+            let y = e.clientY;
+
+            if (x + menuWidth > window.innerWidth) x = window.innerWidth - menuWidth - 12;
+            if (y + menuHeight > window.innerHeight) y = window.innerHeight - menuHeight - 12;
+
+            menu.style.left = `${Math.max(8, x)}px`;
+            menu.style.top = `${Math.max(8, y)}px`;
+        }
+
+        function selectContextVote(val) {
+            const current = getCurrentEvent();
+            const menu = document.getElementById('voteContextMenu');
+            menu.classList.add('hidden');
+
+            if (!current || current.finalDateId) return;
+            const { participantId, dateId } = contextTarget;
+            if (!participantId || !dateId) return;
+
+            const key = `${participantId}_${dateId}`;
+            if (val === 0) {
+                delete current.votes[key];
+            } else {
+                current.votes[key] = val;
+            }
+
+            persistAndSync();
+        }
+
+        /**
+         * ============================================================================
+         * 4. VYHODNOCENÍ NEJLEPŠÍCH TERMÍNŮ A FINALIZACE (.ics EXPORT)
+         * ============================================================================
+         */
+
+        function evaluateDates(eventObj) {
+            return eventObj.dates.map(d => {
+                let countNo = 0;        // 1 = Nemůžu
+                let countNotPref = 0;   // 2 = Nepreferuji
+                let countYes = 0;       // 3 = Mohu
+                let countPref = 0;      // 4 = Mohu a preferuji
+
+                eventObj.participants.forEach(p => {
+                    const v = eventObj.votes[`${p.id}_${d.id}`] || 0;
+                    if (v === 1) countNo++;
+                    else if (v === 2) countNotPref++;
+                    else if (v === 3) countYes++;
+                    else if (v === 4) countPref++;
+                });
+
+                const totalPositive = countYes + countPref;
+
+                return {
+                    dateObj: d,
+                    countNo,
+                    countNotPref,
+                    countYes,
+                    countPref,
+                    totalPositive
+                };
+            }).sort((a, b) => {
+                // 1. Nejnižší počet hlasů "Nemůžu" (ideálně 0)
+                if (a.countNo !== b.countNo) return a.countNo - b.countNo;
+                // 2. Nejvyšší součet kladných hlasů ("Mohu" + "Mohu a preferuji")
+                if (b.totalPositive !== a.totalPositive) return b.totalPositive - a.totalPositive;
+                // 3. Při shodě rozhoduje vyšší počet hlasů "Mohu a preferuji"
+                if (b.countPref !== a.countPref) return b.countPref - a.countPref;
+                // 4. Doplňkově méně hlasů "Nepreferuji"
+                return a.countNotPref - b.countNotPref;
+            });
+        }
+
+        function setFinalDate(dateId) {
+            const current = getCurrentEvent();
+            if (!current) return;
+            current.finalDateId = dateId;
+            persistAndSync();
+            showToast('Termín byl označen jako finální a hlasování bylo uzamčeno.', 'success');
+        }
+
+        function unlockVoting() {
+            const current = getCurrentEvent();
+            if (!current) return;
+            current.finalDateId = null;
+            persistAndSync();
+            showToast('Hlasování bylo opět odemčeno.', 'info');
+        }
+
+        /**
+         * Vygeneruje a stáhne standardní kalendářový soubor .ics (iCalendar v UTF-8)
+         */
+        function downloadICS() {
+            const current = getCurrentEvent();
+            if (!current || !current.finalDateId) return;
+
+            const finalDate = current.dates.find(d => d.id === current.finalDateId);
+            if (!finalDate) return;
+
+            // Výpočet začátku a konce ve formátu YYYYMMDDTHHMMSS
+            const [year, month, day] = finalDate.date.split('-').map(Number);
+            const [hour, minute] = finalDate.time.split(':').map(Number);
+
+            const startDt = new Date(year, month - 1, day, hour, minute, 0);
+            const endDt = new Date(startDt.getTime() + finalDate.duration * 60000);
+
+            const formatICSDate = (dt) => {
+                const y = dt.getFullYear();
+                const m = String(dt.getMonth() + 1).padStart(2, '0');
+                const d = String(dt.getDate()).padStart(2, '0');
+                const h = String(dt.getHours()).padStart(2, '0');
+                const min = String(dt.getMinutes()).padStart(2, '0');
+                return `${y}${m}${d}T${h}${min}00`;
+            };
+
+            const nowStamp = formatICSDate(new Date()) + 'Z';
+            const dtStartStr = formatICSDate(startDt);
+            const dtEndStr = formatICSDate(endDt);
+
+            // Seznam potvrzených účastníků ("Mohu" nebo "Mohu a preferuji")
+            const confirmedNames = [];
+            const maybeNames = [];
+            current.participants.forEach(p => {
+                const v = current.votes[`${p.id}_${finalDate.id}`] || 0;
+                if (v === 4) confirmedNames.push(`${p.name} (preferuje)`);
+                else if (v === 3) confirmedNames.push(p.name);
+                else if (v === 2) maybeNames.push(p.name);
+            });
+
+            let descriptionParts = [
+                `Plánovaná událost: ${current.name}`,
+                `Navrhl termín: ${finalDate.proposer}`,
+                `Potvrzení účastníci (${confirmedNames.length}): ${confirmedNames.length > 0 ? confirmedNames.join(', ') : 'Nikdo nepotvrdil'}`
+            ];
+
+            if (maybeNames.length > 0) {
+                descriptionParts.push(`Nepreferují, ale zvažují: ${maybeNames.join(', ')}`);
+            }
+
+            const escapeICS = (str) => str.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Terminovac//Planovac Terminu CZ//CS',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'BEGIN:VEVENT',
+                `UID:${current.id}-${finalDate.id}@terminovac.local`,
+                `DTSTAMP:${nowStamp}`,
+                `DTSTART:${dtStartStr}`,
+                `DTEND:${dtEndStr}`,
+                `SUMMARY:${escapeICS(current.name)}`,
+                `DESCRIPTION:${escapeICS(descriptionParts.join('\n'))}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const safeFilename = current.name.toLowerCase().replace(/[^a-z0-9áčďéěíňóřšťúůýž]+/gi, '_').replace(/^_|_$/g, '') || 'udalost';
+
+            link.href = url;
+            link.download = `${safeFilename}.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('Pozvánka do kalendáře (.ics) byla stažena.', 'success');
+        }
+
+        /**
+         * ============================================================================
+         * 5. VYKRESLOVÁNÍ UŽIVATELSKÉHO ROZHRANÍ (DOM Rendering)
+         * ============================================================================
+         */
+
+        function renderAll() {
+            const current = getCurrentEvent();
+            if (!current) return;
+
+            renderEventSelector();
+            renderEventHeader(current);
+            renderMatrix(current);
+            renderEvaluation(current);
+        }
+
+        function renderEventSelector() {
+            const selector = document.getElementById('eventSelector');
+            selector.innerHTML = '';
+
+            Object.values(state.events).forEach(ev => {
+                const option = document.createElement('option');
+                option.value = ev.id;
+                option.textContent = ev.finalDateId ? `✓ ${ev.name}` : ev.name;
+                if (ev.id === state.activeEventId) {
+                    option.selected = true;
+                }
+                selector.appendChild(option);
+            });
+        }
+
+        function renderEventHeader(ev) {
+            document.getElementById('currentEventTitle').textContent = ev.name;
+            document.getElementById('statDatesCount').textContent = ev.dates.length;
+            document.getElementById('statUsersCount').textContent = ev.participants.length;
+
+            const isLocked = Boolean(ev.finalDateId);
+            const lockedBadge = document.getElementById('lockedBadge');
+            const finalBanner = document.getElementById('finalEventBanner');
+            const addParticipantBtn = document.getElementById('addParticipantBtn');
+            const newParticipantInput = document.getElementById('newParticipantInput');
+            const addDateBottomBtn = document.getElementById('addDateBottomBtn');
+
+            if (isLocked) {
+                lockedBadge.classList.remove('hidden');
+                const finalDateObj = ev.dates.find(d => d.id === ev.finalDateId);
+                if (finalDateObj) {
+                    finalBanner.classList.remove('hidden');
+                    const endTime = calculateEndTime(finalDateObj.time, finalDateObj.duration);
+                    document.getElementById('finalBannerText').textContent =
+                        `${getCzechWeekday(finalDateObj.date)} ${formatCzechDate(finalDateObj.date)} • ${finalDateObj.time} – ${endTime} (${formatDurationLabel(finalDateObj.duration)})`;
+                } else {
+                    finalBanner.classList.add('hidden');
+                }
+
+                addParticipantBtn.disabled = true;
+                addParticipantBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                newParticipantInput.disabled = true;
+                addDateBottomBtn.disabled = true;
+                addDateBottomBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                lockedBadge.classList.add('hidden');
+                finalBanner.classList.add('hidden');
+
+                addParticipantBtn.disabled = false;
+                addParticipantBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                newParticipantInput.disabled = false;
+                addDateBottomBtn.disabled = false;
+                addDateBottomBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function renderMatrix(ev) {
+            const thead = document.getElementById('matrixHead');
+            const tbody = document.getElementById('matrixBody');
+            const tfoot = document.getElementById('matrixFoot');
+            const isLocked = Boolean(ev.finalDateId);
+
             // 1. HLAVIČKA TABULKY (Termíny)
             let headHtml = '<tr>';
             headHtml += `
@@ -839,7 +1708,80 @@
 
             container.innerHTML = html;
         }
-// ... existing code ...
+
+        /**
+         * ============================================================================
+         * 6. POMOCNÉ FUNKCE (Datum, Čas, Modály, Toast notifikace, Bezpečnost)
+         * ============================================================================
+         */
+
+        function getCzechWeekday(isoDateStr) {
+            if (!isoDateStr) return '';
+            const [y, m, d] = isoDateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            return CZECH_DAYS[dt.getDay()] || '';
+        }
+
+        function formatCzechDate(isoDateStr) {
+            if (!isoDateStr) return '';
+            const [y, m, d] = isoDateStr.split('-').map(Number);
+            return `${d}. ${m}. ${y}`;
+        }
+
+        function formatShortCzechDate(isoDateStr) {
+            if (!isoDateStr) return '';
+            const [, m, d] = isoDateStr.split('-').map(Number);
+            return `${d}. ${m}.`;
+        }
+
+        function calculateEndTime(startTimeStr, durationMinutes) {
+            const [h, m] = startTimeStr.split(':').map(Number);
+            const totalMins = h * 60 + m + Number(durationMinutes);
+            const endH = Math.floor((totalMins % 1440) / 60);
+            const endM = totalMins % 60;
+            return `${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`;
+        }
+
+        function formatDurationLabel(minutes) {
+            const mins = Number(minutes);
+            if (mins < 60) return `${mins} min.`;
+            const hours = mins / 60;
+            if (Number.isInteger(hours)) {
+                return `${hours} hod.`;
+            }
+            return `${String(hours).replace('.', ',')} hod.`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function openConfirmDialog(title, message, onConfirm) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalMessage').textContent = message;
+            pendingConfirmAction = onConfirm;
+
+            const actionBtn = document.getElementById('confirmModalActionBtn');
+            actionBtn.onclick = () => {
+                closeModal('confirmModal');
+                if (typeof pendingConfirmAction === 'function') {
+                    pendingConfirmAction();
+                }
+            };
+
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
@@ -860,4 +1802,21 @@
 
             toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium animate-toast ${styles[type] || styles.info}`;
             toast.innerHTML = `${icons[type] || icons.info}<span>${escapeHtml(message)}</span>`;
-// ... existing code ...
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.2s ease';
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 220);
+            }, 3400);
+        }
+
+        // Spuštění aplikace po načtení stránky
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
